@@ -1,0 +1,212 @@
+/* =========================
+   ESTRUTURA E RESET
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* =========================
+   LAYOUT PRINCIPAL
+========================= */
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* LADO VERMELHO (BANNER) */
+.login-banner {
+    background: linear-gradient(180deg, #d90429 0%, #a00018 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-banner img {
+    width: 60%;
+    max-width: 300px;
+}
+
+/* LADO PRETO (FORMULÁRIO) */
+.login-content {
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* =========================
+   TIPOGRAFIA
+========================= */
+.brand h2 {
+    color: #7b2cbf;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.login-box h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.login-box > p {
+    color: #a8a8a8;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   FORMULÁRIO E INPUTS
+========================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 16px 24px;
+    border: 1px solid #2d2d2d;
+    border-radius: 12px;
+    background: #0f0f0f;
+    color: #fff;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #7b2cbf;
+    outline: none;
+    background: #151515;
+}
+
+/* =========================
+   BOTÕES E LINKS
+========================= */
+/* Novo Botão Entrar (Link) */
+.btn-entrar {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: #7b2cbf;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 8px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-entrar:hover {
+    background: #8f3fe0;
+    text-decoration: none;
+    color: white;
+}
+
+.action-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.btn-green {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #386634;
+    background: transparent;
+    color: #61a65b;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-green:hover {
+    background: #386634;
+    color: #fff;
+}
+
+/* =========================
+   MODAL DE AVISO
+========================= */
+.modal-alert {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-alert.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid #7b2cbf;
+    max-width: 300px;
+    width: 90%;
+}
+
+.btn-green.small {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #7b2cbf;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    color: white;
+    display: inline-block;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media(max-width: 900px) {
+    .login-container {
+        display: flex;
+        flex-direction: column;
+    }
+    .login-banner {
+        height: 200px;
+    }
+    .login-banner img {
+        width: 40%;
+    }
+}

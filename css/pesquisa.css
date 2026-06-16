@@ -1,0 +1,426 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: #1a1a1a;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==================================
+   SIDEBAR (IGUAL AO EXPLORAR - 180px)
+================================== */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 180px;
+    height: 100vh;
+    background: #050505;
+    padding: 20px 12px;
+    overflow-y: auto;
+    z-index: 1000;
+    border-right: 1px solid #1a0808;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    color: white;
+    background: #3b6643;
+    padding: 14px 10px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s;
+    border: none;
+    letter-spacing: 0.5px;
+}
+
+.sidebar a:hover {
+    background: #467a50;
+    transform: translateX(3px);
+    box-shadow: 0 4px 10px rgba(59, 102, 67, 0.4);
+}
+
+.sidebar a.ativo {
+    background: #6a1b9a;
+    box-shadow: 0 4px 15px rgba(106, 27, 154, 0.5);
+}
+
+.sidebar hr {
+    border: none;
+    border-top: 1px solid #2a2a2a;
+    margin: 15px 0;
+}
+
+/* ==================================
+   TOPO (IDÊNTICO AO EXPLORAR)
+================================== */
+.topo {
+    position: fixed;
+    top: 0;
+    left: 180px;
+    right: 0;
+    height: 70px;
+    background: linear-gradient(90deg, #b30000 0%, #6a0000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.topo-left .topo-titulo {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.search-container {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+    margin: 0 20px;
+}
+
+.search-container input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    padding: 0 45px 0 18px;
+    font-size: 14px;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    transition: all 0.3s;
+}
+
+.search-container input:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+}
+
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* BOLINHA DO USUÁRIO (USER CHIP) */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 14px 6px 6px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.user-chip:hover {
+    background: rgba(0,0,0,0.5);
+    border-color: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6a1b9a, #b30000);
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.user-info-chip {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.user-name {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.user-handle {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ==================================
+   CONTEÚDO (Ajustado para 180px)
+================================== */
+.conteudo {
+    margin-left: 180px;
+    padding-top: 90px;
+    min-height: 100vh;
+    background: #1a1a1a;
+    transition: margin-right 0.4s ease;
+}
+
+.conteudo.com-painel {
+    margin-right: 320px;
+}
+
+/* ==================================
+   PAINEL LATERAL DE RESULTADOS
+================================== */
+.painel-lateral {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    height: 100vh;
+    background: #111;
+    border-left: 1px solid #2a2a2a;
+    z-index: 1001;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    transition: right 0.4s ease;
+}
+
+.painel-lateral.ativo {
+    right: 0;
+}
+
+.painel-lateral-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #6a1b9a;
+}
+
+.painel-lateral-header h3 {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#fecharPainel {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+#fecharPainel:hover {
+    background: #b30000;
+}
+
+.resultados-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resultado-item {
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #2a2a2a;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 15px;
+}
+
+.resultado-item:hover {
+    background: linear-gradient(90deg, #6a1b9a 0%, #4a1a7a 100%);
+    transform: translateX(5px);
+    padding-left: 20px;
+}
+
+.resultado-emoji {
+    font-size: 20px;
+    width: 30px;
+    text-align: center;
+}
+
+.resultado-texto {
+    flex: 1;
+    font-weight: 500;
+}
+
+.resultado-tipo {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.resultado-vazio {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    background: #1f1f1f;
+    border-radius: 12px;
+}
+
+/* ==================================
+   FILTROS
+================================== */
+.filtros {
+    width: 90%;
+    margin: 25px auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filtro {
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: #181818;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #2a2a2a;
+}
+
+.filtro.ativo {
+    background: linear-gradient(90deg, #b30000, #6a1b9a);
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(179, 0, 0, 0.4);
+}
+
+/* ==================================
+   GRID E CARDS
+================================== */
+.pesquisa-grid {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    padding-bottom: 40px;
+}
+
+.card-jogo {
+    flex: 2.5;
+    background: #d9d9d9;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #111;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.5s;
+}
+
+.imagem-jogo {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-jogo {
+    padding: 20px 25px;
+    background: #d9d9d9;
+}
+
+.info-jogo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.card-perfil {
+    flex: 0.8;
+    background: #d9d9d9;
+    color: #111;
+    border-radius: 20px;
+    padding: 30px 25px;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeInUp 0.5s 0.1s backwards;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-perfil {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 5px solid #b30000;
+}
+
+.card-perfil h3 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.card-perfil span {
+    color: #555;
+    font-size: 14px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================================
+   RESPONSIVO
+================================== */
+@media (max-width: 768px) {
+    .sidebar { width: 110px; }
+    .topo { left: 110px; }
+    .conteudo { margin-left: 110px; }
+    .user-info-chip { display: none; }
+    .user-chip { padding: 4px; }
+}

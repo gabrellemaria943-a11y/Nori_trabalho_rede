@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Chat On</title>
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body class="chat-body">
+
+    <aside class="sidebar">
+        <ul>
+            <li><a href="explorar.html">Feed</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="amigos.html">Amigos</a></li>
+            <li><a href="#">Comunidades</a></li>
+            <li><a href="#">Vídeos</a></li>
+            <li><a href="chat.html" class="ativo">Chat On</a></li>
+            <li><a href="#">Notificações</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+        <hr>
+        <ul><li><a href="#">Configurações</a></li></ul>
+    </aside>
+
+    <header class="topo">
+        <div class="topo-left"><span class="topo-titulo">Chat On</span></div>
+        <div class="search-container">
+            <input type="text" placeholder="Pesquisar conversas...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="topo-right">
+            <div class="user-chip">
+                <div class="user-avatar" id="topoUserAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="topoUserName">Visitante</div>
+                    <div class="user-handle" id="topoUserHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo-chat">
+        <div class="contatos-sidebar">
+            <h3 class="titulo-contatos">Mensagens diretas</h3>
+            <div id="listaContatos" class="lista-contatos"></div>
+        </div>
+
+        <div class="chat-window">
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-icon">💬</div>
+                <h2>Selecione um amigo para conversar</h2>
+            </div>
+
+            <div id="chatInterface" style="display: none;">
+                <div class="chat-header">
+                    <div class="header-user-info">
+                        <img src="" id="chatUserAvatar" class="chat-avatar">
+                        <div>
+                            <strong id="chatUserName">Nome</strong>
+                            <span class="status-online">● Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages"></div>
+
+                <div class="chat-input-wrapper">
+                    <div class="chat-input-area">
+                        <!-- O BOTÃO + AGORA ABRE O INPUT DE ARQUIVO -->
+                        <button class="input-icon" id="btnAnexar" title="Anexar foto">+</button>
+                        <input type="file" id="inputArquivo" accept="image/*" style="display: none;">
+                        
+                        <input type="text" id="mensagemTexto" placeholder="Mensagem em #chat">
+                        
+                        <div class="input-tools">
+                            <button class="input-icon" title="Presente">🎁</button>
+                            <button class="input-icon" title="GIF">GIF</button>
+                            <button class="input-icon" title="Sticker">😀</button>
+                            <button class="input-icon" title="Emoji">😊</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="java/chat.js"></script>
+</body>
+</html>

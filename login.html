@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nori</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <section class="login-banner">
+            <img src="logo.png" alt="Logo Nori">
+        </section>
+
+        <section class="login-content">
+            <div class="login-box">
+                <div class="brand"><h2>NORI</h2></div>
+                <h1>Bem-vindo de volta</h1>
+                <p>Conecte-se à sua conta e volte para sua comunidade.</p>
+
+                <form id="loginForm">
+                    <input type="email" id="email" placeholder="E-mail" required>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    
+                    <a href="explorar.html" class="btn-entrar">Entrar</a>
+                </form>
+
+                <div class="action-links">
+                    <a href="cadastro.html" class="btn-green">Criar conta</a>
+                    <a href="home.html" class="btn-green">Voltar ao início</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="customAlert" class="modal-alert">
+        <div class="modal-content">
+            <p id="modalMessage">Mensagem de aviso aqui</p>
+            <button id="closeModalBtn" class="btn-green small">OK</button>
+        </div>
+    </div>
+
+    <script src="java/login.js"></script>
+</body>
+</html>

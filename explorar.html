@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Explorar</title>
+    <link rel="stylesheet" href="css/explorar.css">
+</head>
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+    <ul>
+        <li><a href="explorar.html">Feed</a></li>
+        <li><a href="pesquisa.html">Pesquisa</a></li>
+        <li><a href="amigos.html">Amigos</a></li>
+        <li><a href="#">Comunidades</a></li>
+        <li><a href="#">Vídeos</a></li>
+        
+        <!-- ESTA É A LINHA QUE VOCÊ PRECISA CHECAR: -->
+        <li><a href="chat.html">Chat On</a></li>
+        
+        <li><a href="#">Notificações</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+    <hr>
+    <ul>
+        <li><a href="#">Configurações</a></li>
+    </ul>
+</aside>
+
+
+    <!-- TOPO -->
+    <header class="topo">
+        <div class="topo-left">
+            <span class="topo-titulo">Explorar</span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="pesquisa" placeholder="Pesquisar jogadores, jogos...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="topo-right">
+            <div class="user-chip" id="userChip" onclick="irParaPerfil()">
+                <div class="user-avatar" id="userAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="userName">Visitante</div>
+                    <div class="user-handle" id="userHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEED -->
+    <main class="feed">
+
+        <!-- NOVO POST -->
+        <div class="criar-post">
+            <div class="criar-post-header">
+                <div class="user-avatar" id="newPostAvatar">?</div>
+                <div>
+                    <strong id="newPostUser">Você</strong>
+                    <small>compartilhe algo com a comunidade</small>
+                </div>
+            </div>
+            <textarea id="campoTexto" placeholder="Compartilhe sua gameplay..."></textarea>
+            <!-- Substitua a linha do input antigo por isso: -->
+<div class="upload-container">
+    <label for="imagemPost" class="btn-camera">
+        <span class="camera-icon">📷</span> Adicionar Imagem
+    </label>
+    <input type="file" id="imagemPost" accept="image/*" style="display: none;">
+</div>
+
+            <img id="previewPost" src="" alt="Preview">
+            <button class="btn-publicar">🚀 Publicar</button>
+        </div>
+
+        <!-- Container dos posts (renderizado via JS) -->
+        <div id="postsContainer"></div>
+
+    </main>
+
+    <!-- IMPORTANTE: só uma tag script, apontando pro arquivo JS -->
+    <script src="java/explorar.js"></script>
+</body>
+</html>

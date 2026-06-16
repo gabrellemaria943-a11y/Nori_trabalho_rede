@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Editar Perfil</title>
+    <link rel="stylesheet" href="css/editar-perfil.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <ul>
+            <li><a href="explorar.html">Feed</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="amigos.html">Amigos</a></li>
+            <li><a href="#">Comunidades</a></li>
+            <li><a href="#">Vídeos</a></li>
+            <li><a href="#">Chat On</a></li>
+            <li><a href="#">Notificações</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+        <hr>
+        <ul><li><a href="#">Configurações</a></li></ul>
+    </aside>
+
+    <header class="topo">
+        <div class="topo-left"><span class="topo-titulo">Editar Perfil</span></div>
+        <div class="topo-right">
+            <div class="user-chip">
+                <div class="user-avatar" id="topoUserAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="topoUserName">Visitante</div>
+                    <div class="user-handle" id="topoUserHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <div class="editar-container">
+            <div class="editar-card">
+                <h2>Personalize seu Perfil</h2>
+                <p>Altere suas fotos, bio e seus jogos favoritos.</p>
+
+                <form id="formEditar">
+                    <div class="grid-inputs">
+                        <div class="form-group">
+                            <label>Foto de Perfil</label>
+                            <div class="upload-box">
+                                <input type="file" id="inputFoto" accept="image/*">
+                                <img src="" id="previewFoto" alt="Preview">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Banner de Fundo</label>
+                            <div class="upload-box">
+                                <input type="file" id="inputBanner" accept="image/*">
+                                <img src="" id="previewBanner" alt="Preview">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sua Bio</label>
+                        <textarea id="editBio" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+                    </div>
+
+                    <div class="jogos-section">
+                        <label>🎮 Meus Jogos</label>
+                        
+                        <!-- NOVA SEÇÃO: JOGOS SUGERIDOS -->
+                        <div class="sugestoes-container">
+                            <span>Sugestões:</span>
+                            <div class="sugestoes-grid" id="sugestoesGrid">
+                                <!-- Jogos da lista inicial entrarão aqui via JS -->
+                            </div>
+                        </div>
+
+                        <div class="add-jogo-container">
+                            <input type="text" id="searchJogo" placeholder="Ou digite outro jogo...">
+                            <button type="button" id="btnAdicionarJogo">Adicionar</button>
+                        </div>
+
+                        <div class="favorito-container">
+                            <span>⭐ Jogo Favorito:</span>
+                            <div id="slotFavorito" class="slot-favorito">Clique em um jogo da grade para favoritar</div>
+                        </div>
+
+                        <div class="jogos-grid" id="jogosGrid">
+                            <!-- Jogos adicionados aparecem aqui -->
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="perfil.html" class="btn-cancelar">Cancelar</a>
+                        <button type="submit" class="btn-salvar">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="java/editar-perfil.js"></script>
+</body>
+</html>

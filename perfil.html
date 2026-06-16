@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Perfil</title>
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+   <aside class="sidebar">
+    <ul>
+        <li><a href="explorar.html">Feed</a></li>
+        <li><a href="pesquisa.html">Pesquisa</a></li>
+        <li><a href="amigos.html">Amigos</a></li>
+        <li><a href="#">Comunidades</a></li>
+        <li><a href="#">Vídeos</a></li>
+        
+        <!-- ESTA É A LINHA QUE VOCÊ PRECISA CHECAR: -->
+        <li><a href="chat.html">Chat On</a></li>
+        
+        <li><a href="#">Notificações</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+    <hr>
+    <ul>
+        <li><a href="#">Configurações</a></li>
+    </ul>
+</aside>
+
+
+    <!-- TOPO -->
+    <header class="topo">
+        <div class="topo-left">
+            <span class="topo-titulo">Perfil</span>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Pesquisar..." autocomplete="off">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="topo-right">
+            <div class="user-chip">
+                <div class="user-avatar" id="topoUserAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="topoUserName">Visitante</div>
+                    <div class="user-handle" id="topoUserHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO DO PERFIL -->
+    <main class="conteudo">
+        
+        <!-- CABEÇALHO DO PERFIL -->
+        <div class="perfil-header">
+            <div class="banner">
+                <img src="banner_padrao.jpg" id="perfilBanner" alt="Banner">
+            </div>
+            <div class="perfil-topo-info">
+                <div class="foto-perfil-container">
+                    <img src="usuario1.jpg" id="perfilFoto" class="foto-perfil" alt="Foto de Perfil">
+                </div>
+                <div class="dados-usuario">
+                    <h1 id="perfilNome">Nome do Usuário</h1>
+                    <p id="perfilNick">@usuario</p>
+                    <div class="bio" id="perfilBio">Sua bio aparecerá aqui...</div>
+                    <div class="estatisticas">
+                        <span><strong id="contSeguidores">0</strong> Seguidores</span>
+                        <span><strong id="contSeguindo">0</strong> Seguindo</span>
+                        <span><strong id="contPosts">0</strong> Posts</span>
+                    </div>
+                </div>
+                <!-- DIV ONDE OS BOTÕES (EDITAR OU SEGUIR) VÃO APARECER -->
+                <div class="acoes-perfil" id="acoesPerfil"></div>
+            </div>
+        </div>
+
+        <!-- CORPO DO PERFIL -->
+        <div class="perfil-corpo">
+            <!-- COLUNA DE POSTS -->
+            <section class="perfil-posts">
+                <div class="titulo-secao">Publicações</div>
+                <div id="meusPostsContainer"></div>
+            </section>
+
+            <!-- COLUNA DE INFO -->
+            <aside class="perfil-info">
+                <div class="card-info">
+                    <h3>Sobre mim</h3>
+                    <p id="infoSobre">Descrição...</p>
+                </div>
+                <div class="card-info">
+                    <h3>Jogos Favoritos</h3>
+                    <ul id="listaJogos"></ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="java/perfil.js"></script>
+</body>
+</html>

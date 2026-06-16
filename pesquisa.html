@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Pesquisa</title>
+    <link rel="stylesheet" href="CSS/pesquisa.css">
+</head>
+
+<body>
+
+    <!-- MENU LATERAL (IGUAL AO EXPLORAR) -->
+    <aside class="sidebar">
+    <ul>
+        <li><a href="explorar.html">Feed</a></li>
+        <li><a href="pesquisa.html">Pesquisa</a></li>
+        <li><a href="amigos.html">Amigos</a></li>
+        <li><a href="#">Comunidades</a></li>
+        <li><a href="#">Vídeos</a></li>
+        
+        <!-- ESTA É A LINHA QUE VOCÊ PRECISA CHECAR: -->
+        <li><a href="chat.html">Chat On</a></li>
+        
+        <li><a href="#">Notificações</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+    <hr>
+    <ul>
+        <li><a href="#">Configurações</a></li>
+    </ul>
+</aside>
+
+
+    <!-- TOPO (ESTILO EXPLORAR) -->
+    <header class="topo">
+        <div class="topo-left">
+            <span class="topo-titulo">Pesquisar</span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="pesquisa" placeholder="Pesquisar jogadores, jogos ou comunidades..." autocomplete="off">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="topo-right">
+            <div class="user-chip" id="userChip" onclick="irParaPerfil()">
+                <div class="user-avatar" id="userAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="userName">Visitante</div>
+                    <div class="user-handle" id="userHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo" id="conteudo">
+        
+        <!-- FILTROS -->
+        <div class="filtros">
+            <button class="filtro ativo" data-filtro="todos">Todos</button>
+            <button class="filtro" data-filtro="jogos">Jogos</button>
+            <button class="filtro" data-filtro="jogadores">Jogadores</button>
+            <button class="filtro" data-filtro="comunidades">Comunidades</button>
+        </div>
+
+        <!-- GRID DE RESULTADOS (CARDS) -->
+        <section class="pesquisa-grid">
+            <!-- CARD GRANDE (JOGO/COMUNIDADE) -->
+            <div class="card-jogo">
+                <img src="jogoprincipal.jpg" alt="Cyberpunk 2077" class="imagem-jogo" id="imagemPrincipal">
+                <div class="info-jogo">
+                    <h2 id="tituloPrincipal">Cyberpunk 2077</h2>
+                </div>
+            </div>
+
+            <!-- CARD PERFIL (JOGADOR) -->
+            <div class="card-perfil">
+                <img src="usuario1.jpg" alt="ShadowPlayer" class="avatar-perfil" id="imagemPerfil">
+                <h3 id="nomePerfil">ShadowPlayer</h3>
+                <span id="nickPerfil">@shadowplayer</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PAINEL LATERAL DE RESULTADOS (SLIDE) -->
+    <aside class="painel-lateral" id="painelLateral">
+        <div class="painel-lateral-header">
+            <h3>🔍 Resultados</h3>
+            <button id="fecharPainel">✕</button>
+        </div>
+        <div id="resultadosPesquisa" class="resultados-lista"></div>
+    </aside>
+
+    <script src="java/pesquisa.js"></script>
+</body>
+
+</html>

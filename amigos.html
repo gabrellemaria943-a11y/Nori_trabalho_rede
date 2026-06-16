@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORI - Amigos</title>
+    <link rel="stylesheet" href="css/amigos.css">
+</head>
+<body>
+   <aside class="sidebar">
+    <ul>
+        <li><a href="explorar.html">Feed</a></li>
+        <li><a href="pesquisa.html">Pesquisa</a></li>
+        <li><a href="amigos.html">Amigos</a></li>
+        <li><a href="#">Comunidades</a></li>
+        <li><a href="#">Vídeos</a></li>
+        
+        <!-- ESTA É A LINHA QUE VOCÊ PRECISA CHECAR: -->
+        <li><a href="chat.html">Chat On</a></li>
+        
+        <li><a href="#">Notificações</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+    <hr>
+    <ul>
+        <li><a href="#">Configurações</a></li>
+    </ul>
+</aside>
+
+
+    <header class="topo">
+        <div class="topo-left"><span class="topo-titulo">Meus Amigos</span></div>
+        <div class="search-container">
+            <input type="text" id="searchAmigos" placeholder="Procurar usuários...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="topo-right">
+            <div class="user-chip">
+                <div class="user-avatar" id="topoUserAvatar">?</div>
+                <div class="user-info-chip">
+                    <div class="user-name" id="topoUserName">Visitante</div>
+                    <div class="user-handle" id="topoUserHandle">@convidado</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <div class="amigos-container">
+            <section class="coluna">
+                <h2 class="titulo-secao">Meus Amigos <span id="contAmigos">(0)</span></h2>
+                <div id="listaMeusAmigos" class="lista-usuarios"></div>
+            </section>
+            <section class="coluna">
+                <h2 class="titulo-secao">Encontrar Pessoas</h2>
+                <div id="listaTodosUsuarios" class="lista-usuarios"></div>
+            </section>
+        </div>
+    </main>
+    <script src="java/amigos.js"></script>
+</body>
+</html>

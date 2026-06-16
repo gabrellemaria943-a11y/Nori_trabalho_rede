@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+/* =========================
+   RESETS E CONFIGURAÇÕES GERAIS
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #2b0000 0%, #a80514 45%, #c20e1e 100%);
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+html { scroll-behavior: smooth; }
+
+/* =========================
+   CABEÇALHO (NAVBAR)
+========================= */
+.navbar {
+    background: #050505;
+    padding: 14px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.navbar.scrolled {
+    padding: 10px 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: #7a1515;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    color: #d90429;
+}
+
+.nav-links a.active {
+    color: #d90429;
+    padding-bottom: 2px;
+    border-bottom: 2px solid #d90429;
+}
+
+.btn-nav-login {
+    background: #1e5c22;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    transition: 0.3s;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-nav-login:hover {
+    background: #2a8030;
+}
+
+/* =========================
+   SEÇÃO PRINCIPAL (HERO)
+========================= */
+.hero-section {
+    text-align: center;
+    padding: 50px 20px 30px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.main-logo {
+    max-width: 170px;
+    margin-bottom: 20px;
+    animation: pulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+.hero-description {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    max-width: 550px;
+    margin: 0 auto 25px;
+    font-weight: 400;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-purple, .btn-green, .btn-purple-footer {
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-purple { background: #5a2ca0; }
+.btn-purple:hover { background: #6f36c4; transform: scale(1.05); }
+
+.btn-green { background: #1e5c22; }
+.btn-green:hover { background: #2a8030; transform: scale(1.05); }
+
+/* =========================
+   CARDS DE FUNCIONALIDADES
+========================= */
+.features-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #1a0808;
+    border-radius: 20px;
+    display: flex;
+    padding: 16px;
+    gap: 16px;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+}
+
+.feature-card.visible {
+    opacity: 1;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.card-image-box {
+    flex: 1;
+    background: #d9d9d9;
+    border-radius: 12px;
+    aspect-ratio: 1 / 1.1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: transparent;
+}
+
+.feature-card:hover .card-image-box {
+    transform: scale(1.03);
+}
+
+.card-text {
+    flex: 1.2;
+}
+
+.card-text h2 {
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    color: white;
+}
+
+.card-text p {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #e0e0e0;
+}
+
+/* Zigue-zague */
+.feature-card:nth-child(odd) .card-text { text-align: left; }
+.feature-card:nth-child(even) .card-text { text-align: right; }
+
+/* =========================
+   SEÇÃO DESENVOLVEDORES
+========================= */
+.developers-section {
+    padding: 10px 20px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.dev-card {
+    background: #1a0808;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+    opacity: 0;
+}
+
+.dev-card.visible { opacity: 1; }
+
+.dev-card:hover {
+    transform: translateY(-5px);
+}
+
+.dev-image-box {
+    width: 100%;
+    height: 180px;
+    background: #d9d9d9;
+    overflow: hidden;
+}
+
+.dev-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: transparent;
+    transition: transform 0.5s;
+}
+
+.dev-card:hover .dev-image-box img {
+    transform: scale(1.05);
+}
+
+.dev-text {
+    padding: 24px;
+    text-align: center;
+}
+
+.dev-text h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.dev-text p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+/* =========================
+   RODAPÉ (FOOTER)
+========================= */
+.main-footer {
+    text-align: center;
+    padding: 50px 30px 60px;
+}
+
+.main-footer p {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #ffffff;
+}
+
+.btn-purple-footer {
+    background: #5a2ca0;
+    display: inline-block;
+}
+
+.btn-purple-footer:hover {
+    background: #6f36c4;
+    transform: scale(1.05);
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (min-width: 768px) {
+    .navbar { padding: 18px 40px; }
+    .nav-links { gap: 30px; }
+    .nav-links a { font-size: 1rem; }
+    .btn-nav-login { font-size: 0.9rem; padding: 8px 20px; }
+
+    .hero-description { font-size: 1rem; max-width: 650px; }
+    .card-text h2 { font-size: 1.1rem; }
+    .card-text p { font-size: 0.9rem; }
+    .dev-text p { font-size: 0.9rem; }
+    .dev-image-box { height: 280px; }
+}
+
+@media (max-width: 480px) {
+    .navbar { padding: 12px 15px; }
+    .nav-links { gap: 10px; }
+    .nav-links a { font-size: 0.7rem; }
+    .btn-nav-login { font-size: 0.7rem; padding: 5px 12px; }
+    .hero-section { padding: 30px 15px 20px; }
+    .main-logo { max-width: 130px; }
+}

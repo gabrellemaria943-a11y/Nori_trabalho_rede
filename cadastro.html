@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nori - Criar Conta</title>
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+
+    <main class="cadastro-wrapper">
+        <div class="cadastro-box">
+            
+            <!-- Lado Esquerdo: Formulário -->
+            <div class="form-section">
+                <form id="formCadastro">
+                    
+                    <input type="text" id="nick" placeholder="Nome de usuário" class="input-gray wide" required>
+                    <input type="email" id="email" placeholder="E-mail" class="input-gray medium" required>
+                    
+                    <!-- 3 Círculos roxos = Data de Nascimento -->
+                    <div class="purple-circles">
+                        <input type="number" id="dia" class="circle-input" placeholder="DD" min="1" max="31" maxlength="2" required>
+                        <input type="number" id="mes" class="circle-input" placeholder="MM" min="1" max="12" maxlength="2" required>
+                        <input type="number" id="ano" class="circle-input" placeholder="AAAA" min="1900" max="2024" maxlength="4" required>
+                    </div>
+
+                    <input type="password" id="senha" placeholder="Senha" class="input-gray small" required>
+                    <input type="password" id="confirmarSenha" placeholder="Confirmar senha" class="input-gray small" required>
+
+                    <div class="green-buttons">
+                        <button type="submit" class="btn-green large">Cadastrar</button>
+                        <a href="home.html" class="btn-green small">Voltar</a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Lado Direito: Logo -->
+            <div class="logo-section">
+                <img src="logo.png" alt="Logo Nori" class="cadastro-logo">
+            </div>
+
+            <!-- Faixa Vermelha na Base -->
+            <div class="bottom-red-strip"></div>
+            
+        </div>
+    </main>
+
+    <!-- CAIXA DE AVISO -->
+    <div id="customAlert" class="modal-alert">
+        <div class="modal-content">
+            <p id="modalMessage">Mensagem aqui</p>
+            <button id="closeModalBtn" class="btn-green small">OK</button>
+        </div>
+    </div>
+
+    <script src="java/cadastro.js"></script>
+</body>
+</html>
